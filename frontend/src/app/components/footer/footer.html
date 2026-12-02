@@ -1,0 +1,197 @@
+<footer class="w-full bg-[#07564F] text-[#F7FAF8]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
+      <!-- Columna 1: Identidad -->
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <img
+            alt="CETPRO La Libertad"
+            class="w-11 h-11 rounded-full object-cover border-2 border-[#F4D93F] bg-white shadow-xs"
+            [src]="logo"
+            referrerpolicy="no-referrer"
+          />
+          <div class="flex flex-col">
+            <span class="font-heading font-bold text-lg text-white leading-tight">
+              CETPRO La Libertad
+            </span>
+            <span class="text-xs text-[#FFF6BD] font-medium">
+              Huamanga · Ayacucho
+            </span>
+          </div>
+        </div>
+
+        <p class="text-sm text-[#F7FAF8]/85 leading-relaxed">
+          Institución educativa pública dedicada a la formación técnico-productiva de jóvenes y adultos con competencias laborales y visión emprendedora para el desarrollo de Ayacucho.
+        </p>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <a
+            aria-label="Sitio Web Oficial"
+            class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#F4D93F] text-white hover:text-[#123B37] flex items-center justify-center transition-colors border border-white/15"
+            href="https://cetprolalibertad.edu.pe"
+            rel="noopener noreferrer"
+            target="_blank"
+            title="cetprolalibertad.edu.pe"
+          >
+            <span class="material-symbols-outlined text-[20px]">public</span>
+          </a>
+          <a
+            aria-label="WhatsApp Oficial"
+            class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#25D366] text-white flex items-center justify-center transition-colors border border-white/15"
+            href="https://wa.me/51908911594"
+            rel="noopener noreferrer"
+            target="_blank"
+            title="WhatsApp: 908911594"
+          >
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+          </a>
+          <a
+            aria-label="Facebook Oficial"
+            class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#1877F2] text-white flex items-center justify-center transition-colors border border-white/15"
+            href="https://www.facebook.com/cetprolalibertad"
+            rel="noopener noreferrer"
+            target="_blank"
+            title="Facebook Oficial"
+          >
+            <i class="fa-brands fa-facebook-f text-base"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna 2: Enlaces Rápidos -->
+      <div class="flex flex-col gap-3">
+        <span class="font-heading text-sm font-bold text-[#F4D93F] uppercase tracking-wider">
+          Enlaces Rápidos
+        </span>
+        <ul class="flex flex-col gap-2.5 text-sm text-[#F7FAF8]/90">
+          <li>
+            <a
+              routerLink="/inicio"
+              (click)="navigateTo('/inicio')"
+              class="inline-flex items-center gap-1.5 hover:text-[#F4D93F] transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-base text-[#F4D93F]">chevron_right</span>
+              <span>Inicio</span>
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/nosotros"
+              (click)="navigateTo('/nosotros')"
+              class="inline-flex items-center gap-1.5 hover:text-[#F4D93F] transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-base text-[#F4D93F]">chevron_right</span>
+              <span>Nosotros y Equipo</span>
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/carreras"
+              (click)="navigateTo('/carreras')"
+              class="inline-flex items-center gap-1.5 hover:text-[#F4D93F] transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-base text-[#F4D93F]">chevron_right</span>
+              <span>Programas de Estudio</span>
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/galeria"
+              (click)="navigateTo('/galeria')"
+              class="inline-flex items-center gap-1.5 hover:text-[#F4D93F] transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-base text-[#F4D93F]">chevron_right</span>
+              <span>Galería de Talleres</span>
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/matricula"
+              (click)="navigateTo('/matricula')"
+              class="inline-flex items-center gap-1.5 hover:text-[#F4D93F] transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-base text-[#F4D93F]">chevron_right</span>
+              <span>Matrícula en Línea</span>
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/prematricula"
+              (click)="navigateTo('/prematricula')"
+              class="inline-flex items-center gap-1.5 hover:text-[#F4D93F] transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-base text-[#F4D93F]">chevron_right</span>
+              <span>Prematrícula</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Contacto Institucional -->
+      <div class="flex flex-col gap-3">
+        <span class="font-heading text-sm font-bold text-[#F4D93F] uppercase tracking-wider">
+          Contacto Institucional
+        </span>
+        <div class="flex flex-col gap-3 text-sm text-[#F7FAF8]/90">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[#F4D93F] mt-0.5 text-lg shrink-0">location_on</span>
+            <span>Jr. Alto Perú 285, Ayacucho 05003 · Huamanga, Ayacucho, Perú</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[#F4D93F] text-lg shrink-0">phone</span>
+            <a class="hover:text-[#F4D93F] font-medium transition-colors" href="tel:908911594">
+              908911594
+            </a>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[#F4D93F] text-lg shrink-0">schedule</span>
+            <span>Lun - Vie: 08:00 am - 06:30 pm</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[#F4D93F] text-lg shrink-0">language</span>
+            <a
+              class="hover:text-[#F4D93F] font-medium transition-colors"
+              href="https://cetprolalibertad.edu.pe"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              cetprolalibertad.edu.pe
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna 4: Acreditación Oficial -->
+      <div class="flex flex-col gap-3">
+        <span class="font-heading text-sm font-bold text-[#F4D93F] uppercase tracking-wider">
+          Acreditación Oficial
+        </span>
+        <p class="text-sm text-[#F7FAF8]/85 leading-relaxed">
+          Centro de Educación Técnico-Productiva público autorizado y supervisado por el Ministerio de Educación (MINEDU).
+        </p>
+
+        <div class="p-3.5 rounded-xl bg-white/10 border border-white/15 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[#F4D93F] text-2xl shrink-0">verified</span>
+          <span class="text-xs text-[#F7FAF8] font-medium leading-relaxed">
+            R.M. N° 2837 · R.D.Z. N° 0588 · Certificación Modular Oficial
+          </span>
+        </div>
+
+        <button
+          type="button"
+          (click)="navigateTo('/matricula')"
+          class="w-full py-2.5 px-4 rounded-xl bg-[#F4D93F] hover:bg-[#FFF6BD] text-[#123B37] font-bold text-sm shadow-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+          <span>Solicitar Matrícula</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra inferior -->
+    <div class="pt-6 border-t border-white/15 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#F7FAF8]/80">
+      <p>© 2026 CETPRO La Libertad - Ayacucho. Todos los derechos reservados.</p>
+      <p>Jr. Alto Perú 285 · Huamanga, Ayacucho, Perú</p>
+    </div>
+  </div>
+</footer>

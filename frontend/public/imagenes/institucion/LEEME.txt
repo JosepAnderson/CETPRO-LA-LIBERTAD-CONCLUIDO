@@ -1,0 +1,4 @@
+Coloca aquí el logo oficial y las fotos de portada de Inicio y Nosotros:
+- logo-cetpro.png
+- portada-inicio.jpg
+- historia-nosotros.jpg

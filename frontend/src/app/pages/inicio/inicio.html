@@ -1,0 +1,861 @@
+<div class="flex flex-col w-full text-[#123B37]">
+  <!-- ======================================================================= -->
+  <!-- 1. HERO CARRUSEL PRINCIPAL                                              -->
+  <!-- ======================================================================= -->
+  <section
+    class="relative w-full h-[520px] sm:h-[580px] lg:h-[630px] overflow-hidden bg-[#042d29] select-none"
+    (mouseenter)="pauseCarousel(true)"
+    (mouseleave)="pauseCarousel(false)"
+    (focusin)="pauseCarousel(true)"
+    (focusout)="pauseCarousel(false)"
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+    aria-label="Carrusel institucional CETPRO La Libertad"
+  >
+    <!-- Diapositivas -->
+    @for (slide of heroSlides; track slide.id; let i = $index) {
+      <div
+        class="absolute inset-0 transition-opacity duration-700 ease-out"
+        [class]="i === currentSlideIndex() ? 'opacity-100 z-0' : 'opacity-0 pointer-events-none -z-10'"
+      >
+        <img
+          [src]="slide.image"
+          [alt]="slide.alt"
+          class="w-full h-full object-cover"
+          referrerpolicy="no-referrer"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-[#042d29]/90 via-[#042d29]/65 to-transparent"
+        ></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-[#042d29]/85 via-transparent to-[#042d29]/30"
+        ></div>
+      </div>
+    }
+
+    <!-- Contenido Superpuesto Izquierda -->
+    <div class="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-between py-8 sm:py-12">
+      <div class="my-auto max-w-2xl space-y-5">
+        <div class="inline-flex items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full">
+          <img
+            [src]="logo"
+            alt="Logo CETPRO La Libertad"
+            class="w-6 h-6 rounded-full object-cover border border-[#F4D93F]/70 bg-white"
+            referrerpolicy="no-referrer"
+          />
+          <span class="text-xs sm:text-sm font-semibold text-[#FFF6BD] tracking-wide">
+            CETPRO La Libertad · Huamanga, Ayacucho
+          </span>
+        </div>
+
+        <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.15] tracking-tight text-balance">
+          Construye tu futuro con educación técnica de calidad
+        </h1>
+
+        <p class="text-sm sm:text-base lg:text-lg text-[#F7FAF8]/90 max-w-xl leading-relaxed">
+          Descubre nuestras especialidades y desarrolla las habilidades que el mundo laboral necesita.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            type="button"
+            (click)="navigateTo('/carreras')"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#F4D93F] hover:bg-[#FFF6BD] text-[#123B37] font-bold text-sm shadow-lg transition-all cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-[20px]">school</span>
+            <span>Explorar Programas</span>
+          </button>
+
+          <button
+            type="button"
+            (click)="navigateTo('/matricula')"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#F7FAF8] text-[#07564F] font-bold text-sm shadow-lg transition-all cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+            <span>Matricúlate Ahora</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra inferior del carrusel -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/15">
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-white/90">
+          <span class="font-bold text-[#F4D93F] uppercase tracking-wider">
+            {{ activeSlide().kicker }}
+          </span>
+          <span aria-hidden="true" class="text-white/40">·</span>
+          <span class="text-[#F7FAF8]/85 line-clamp-1">
+            {{ activeSlide().description }}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-4 shrink-0">
+          <div class="flex items-center gap-1.5" role="tablist" aria-label="Diapositivas">
+            @for (slide of heroSlides; track slide.id; let i = $index) {
+              <button
+                type="button"
+                (click)="goToSlide(i)"
+                [attr.aria-label]="'Ir a diapositiva ' + (i + 1)"
+                class="h-2 rounded-full transition-all cursor-pointer"
+                [class]="
+                  i === currentSlideIndex()
+                    ? 'w-7 bg-[#F4D93F]'
+                    : 'w-2 bg-white/40 hover:bg-white/75'
+                "
+              ></button>
+            }
+          </div>
+          <span class="text-xs font-semibold text-[#FFF6BD] tabular-nums">
+            {{ currentSlideIndex() + 1 }} / {{ heroSlides.length }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flechas laterales circulares translúcidas (visibles desde sm) -->
+    <button
+      type="button"
+      (click)="prevSlide()"
+      aria-label="Diapositiva anterior"
+      class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/20 text-white items-center justify-center transition-all cursor-pointer"
+    >
+      <span class="material-symbols-outlined text-2xl">chevron_left</span>
+    </button>
+
+    <button
+      type="button"
+      (click)="nextSlide()"
+      aria-label="Siguiente diapositiva"
+      class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/20 text-white items-center justify-center transition-all cursor-pointer"
+    >
+      <span class="material-symbols-outlined text-2xl">chevron_right</span>
+    </button>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 2. FRANJA BLANCA DE INDICADORES INSTITUCIONALES                         -->
+  <!-- ======================================================================= -->
+  <section class="w-full bg-white border-b border-[#07564F]/10 py-8 sm:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-[#F7FAF8] border border-[#07564F]/10 text-[#07564F] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">history_edu</span>
+          </div>
+          <div>
+            <div class="font-heading text-2xl sm:text-3xl font-extrabold text-[#07564F] leading-none tabular-nums">
+              50+
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-[#123B37] mt-1">Años de Trayectoria</div>
+            <div class="text-xs text-[#123B37]/70 mt-0.5">Desde 1968 · R.M. N° 2837</div>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-[#F7FAF8] border border-[#07564F]/10 text-[#07564F] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">school</span>
+          </div>
+          <div>
+            <div class="font-heading text-2xl sm:text-3xl font-extrabold text-[#07564F] leading-none tabular-nums">
+              10
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-[#123B37] mt-1">Programas Oficiales</div>
+            <div class="text-xs text-[#123B37]/70 mt-0.5">Módulos técnico-productivos</div>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-[#F7FAF8] border border-[#07564F]/10 text-[#07564F] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">precision_manufacturing</span>
+          </div>
+          <div>
+            <div class="font-heading text-2xl sm:text-3xl font-extrabold text-[#07564F] leading-none tabular-nums">
+              100%
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-[#123B37] mt-1">Formación Práctica</div>
+            <div class="text-xs text-[#123B37]/70 mt-0.5">En talleres implementados</div>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-[#F7FAF8] border border-[#07564F]/10 text-[#07564F] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">schedule</span>
+          </div>
+          <div>
+            <div class="font-heading text-2xl sm:text-3xl font-extrabold text-[#07564F] leading-none">
+              2 Turnos
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-[#123B37] mt-1">Mañana y Tarde</div>
+            <div class="text-xs text-[#123B37]/70 mt-0.5">Sede Jr. Alto Perú 285</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 3. PRESENTACIÓN INSTITUCIONAL Y BENEFICIOS (#F7FAF8)                    -->
+  <!-- ======================================================================= -->
+  <section class="w-full py-16 lg:py-24 bg-[#F7FAF8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <!-- Bloque superior 12 columnas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Izquierda 7 cols -->
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#14877B] block">
+            IDENTIDAD E INNOVACIÓN EDUCATIVA
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#07564F] leading-tight text-balance">
+            Educación técnica pública conectada con el empleo y el emprendimiento
+          </h2>
+          <p class="text-sm sm:text-base text-[#123B37]/85 leading-relaxed max-w-2xl">
+            En el CETPRO La Libertad de Ayacucho preparamos a jóvenes y adultos mediante módulos ocupacionales prácticos, alineados a las necesidades reales de las empresas y del emprendimiento autónomo en Huamanga y toda la región.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              type="button"
+              (click)="navigateTo('/nosotros')"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#07564F] hover:bg-[#14877B] text-white text-sm font-bold shadow-xs transition-colors cursor-pointer"
+            >
+              <span>Conoce nuestra institución</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+
+            <button
+              type="button"
+              (click)="navigateTo('/galeria')"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-[#FFF6BD]/50 text-[#07564F] border border-[#07564F]/20 text-sm font-bold shadow-xs transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-[18px]">photo_library</span>
+              <span>Ver talleres</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Derecha 5 cols: Tarjeta blanca Acreditación Pública -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-[#07564F]/10 space-y-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-[#FFF6BD] text-[#07564F] flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[28px]">verified</span>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#14877B] block">
+                  Acreditación Pública
+                </span>
+                <h3 class="font-heading text-lg font-bold text-[#07564F] leading-snug">
+                  Resolución Directoral Vigente
+                </h3>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-[#123B37]/80 leading-relaxed">
+              Nuestros planes de estudio están alineados al Catálogo Nacional de la Oferta Formativa (CNOF) del Ministerio de Educación, otorgando certificación modular oficial por competencias laborales.
+            </p>
+
+            <div class="pt-3 border-t border-[#07564F]/10 flex items-center justify-between text-xs font-semibold">
+              <span class="text-[#07564F]">R.M. N° 2837 · R.D.Z. N° 0588</span>
+              <span class="text-[#14877B]">MINEDU Perú</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque inferior: 4 tarjetas blancas de beneficios -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#07564F]/10 flex flex-col justify-between gap-4 hover:shadow-md transition-shadow">
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-[#F7FAF8] text-[#07564F] flex items-center justify-center">
+              <span class="material-symbols-outlined text-[26px]">handyman</span>
+            </div>
+            <h3 class="font-heading text-base font-bold text-[#07564F]">Talleres Equipados</h3>
+            <p class="text-xs sm:text-sm text-[#123B37]/80 leading-relaxed">
+              Ambientes especializados con maquinaria, cocinas industriales, laboratorios TI y equipos de estética.
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="navigateTo('/galeria')"
+            class="inline-flex items-center gap-1 text-xs font-bold text-[#14877B] hover:text-[#07564F] cursor-pointer"
+          >
+            <span>Explorar ambientes</span>
+            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#07564F]/10 flex flex-col justify-between gap-4 hover:shadow-md transition-shadow">
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-[#F7FAF8] text-[#07564F] flex items-center justify-center">
+              <span class="material-symbols-outlined text-[26px]">co_present</span>
+            </div>
+            <h3 class="font-heading text-base font-bold text-[#07564F]">Plana Especializada</h3>
+            <p class="text-xs sm:text-sm text-[#123B37]/80 leading-relaxed">
+              Docentes con sólida experiencia técnica y pedagógica comprometidos con tu avance módulo a módulo.
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="navigateTo('/nosotros')"
+            class="inline-flex items-center gap-1 text-xs font-bold text-[#14877B] hover:text-[#07564F] cursor-pointer"
+          >
+            <span>Conocer al equipo</span>
+            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#07564F]/10 flex flex-col justify-between gap-4 hover:shadow-md transition-shadow">
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-[#F7FAF8] text-[#07564F] flex items-center justify-center">
+              <span class="material-symbols-outlined text-[26px]">workspace_premium</span>
+            </div>
+            <h3 class="font-heading text-base font-bold text-[#07564F]">Módulos Certificables</h3>
+            <p class="text-xs sm:text-sm text-[#123B37]/80 leading-relaxed">
+              Cada módulo aprobado cuenta con certificación oficial progresiva válida para postular a empleos.
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="navigateTo('/carreras')"
+            class="inline-flex items-center gap-1 text-xs font-bold text-[#14877B] hover:text-[#07564F] cursor-pointer"
+          >
+            <span>Ver especialidades</span>
+            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#07564F]/10 flex flex-col justify-between gap-4 hover:shadow-md transition-shadow">
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-[#F7FAF8] text-[#07564F] flex items-center justify-center">
+              <span class="material-symbols-outlined text-[26px]">trending_up</span>
+            </div>
+            <h3 class="font-heading text-base font-bold text-[#07564F]">Impulso Emprendedor</h3>
+            <p class="text-xs sm:text-sm text-[#123B37]/80 leading-relaxed">
+              Formación orientada a que puedas iniciar tu propio taller, negocio o servicio independiente en Ayacucho.
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="navigateTo('/matricula')"
+            class="inline-flex items-center gap-1 text-xs font-bold text-[#14877B] hover:text-[#07564F] cursor-pointer"
+          >
+            <span>Solicitar matrícula</span>
+            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 4. OFERTA EDUCATIVA DESTACADA (FONDO BLANCO)                            -->
+  <!-- ======================================================================= -->
+  <section class="w-full py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="space-y-1.5">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#14877B] block">
+            OFERTA TÉCNICO-PRODUCTIVA
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#07564F] tracking-tight">
+            Nuestros Programas de Estudio
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          (click)="navigateTo('/carreras')"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#07564F] hover:bg-[#14877B] text-white text-sm font-bold shadow-xs transition-colors cursor-pointer shrink-0 self-start md:self-auto"
+        >
+          <span>Ver catálogo completo</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </button>
+      </div>
+
+      <!-- Grilla 2 columnas con las 10 carreras horizontales -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        @for (career of careers; track career.id) {
+          <article class="bg-[#F7FAF8] rounded-2xl overflow-hidden border border-[#07564F]/10 shadow-xs hover:shadow-md transition-all grid grid-cols-1 sm:grid-cols-12 items-stretch">
+            <!-- Imagen izquierda (5/12 cols) -->
+            <div
+              (click)="openCareerDetail(career)"
+              class="sm:col-span-5 relative aspect-[16/10] sm:aspect-auto sm:min-h-[210px] bg-[#07564F]/10 overflow-hidden cursor-pointer group"
+            >
+              <img
+                [src]="career.imagen"
+                [alt]="career.nombre"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+
+            <!-- Contenido derecha (7/12 cols) -->
+            <div class="sm:col-span-7 p-5 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 text-xs font-semibold text-[#14877B]">
+                  <span>{{ career.badge }}</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="tabular-nums">{{ career.horas }}</span>
+                </div>
+
+                <h3
+                  (click)="openCareerDetail(career)"
+                  class="font-heading text-base sm:text-lg font-bold text-[#07564F] hover:text-[#14877B] leading-snug cursor-pointer transition-colors"
+                >
+                  {{ career.nombre }}
+                </h3>
+
+                <p class="text-xs sm:text-sm text-[#123B37]/80 line-clamp-2 leading-relaxed">
+                  {{ career.summary }}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-[#07564F]/10 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  (click)="openCareerDetail(career)"
+                  class="inline-flex items-center gap-1 text-xs font-bold text-[#07564F] hover:text-[#14877B] cursor-pointer"
+                >
+                  <span>Ver detalle</span>
+                  <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                </button>
+
+                <button
+                  type="button"
+                  (click)="handleEnrollCareer(career.nombre)"
+                  class="px-3.5 py-2 rounded-xl bg-[#07564F] hover:bg-[#14877B] text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  Matricularme
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 5. GALERÍA AUDIOVISUAL ("CONOCE NUESTRO CETPRO EN ACCIÓN", #F7FAF8)     -->
+  <!-- ======================================================================= -->
+  <section class="w-full py-16 lg:py-24 bg-[#F7FAF8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="space-y-1.5">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#14877B] block">
+            GALERÍA AUDIOVISUAL
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#07564F] tracking-tight">
+            Conoce nuestro CETPRO en acción
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          (click)="navigateTo('/galeria')"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-[#FFF6BD]/50 text-[#07564F] border border-[#07564F]/20 text-sm font-bold shadow-xs transition-colors cursor-pointer shrink-0 self-start md:self-auto"
+        >
+          <span>Ver galería institucional</span>
+          <span class="material-symbols-outlined text-[18px]">photo_library</span>
+        </button>
+      </div>
+
+      <!-- Grilla de 3 tarjetas YouTube en modo facade -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        @for (vid of videos; track vid.id) {
+          <article class="bg-white rounded-2xl overflow-hidden shadow-xs border border-[#07564F]/10 flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-video w-full bg-[#042d29] overflow-hidden">
+                @if (playingVideoId() === vid.id) {
+                  <iframe
+                    class="w-full h-full border-0"
+                    [src]="getSafeYoutubeEmbedUrl(vid.youtubeId)"
+                    [title]="vid.title"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                } @else {
+                  <button
+                    type="button"
+                    (click)="activateVideo(vid.id)"
+                    [attr.aria-label]="'Reproducir ' + vid.title"
+                    class="w-full h-full relative group cursor-pointer block text-left"
+                  >
+                    <img
+                      [src]="vid.thumbnail"
+                      [alt]="vid.title"
+                      (error)="onVideoThumbError($event, vid.fallbackThumbnail)"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      referrerpolicy="no-referrer"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#042d29]/80 via-[#042d29]/30 to-[#042d29]/40"></div>
+                    <span class="absolute top-3 left-3 text-xs font-bold uppercase tracking-wider text-[#FFF6BD]">
+                      {{ vid.tag }}
+                    </span>
+                    <span class="absolute inset-0 flex items-center justify-center">
+                      <span class="w-14 h-14 rounded-full bg-[#F4D93F] text-[#123B37] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">play_arrow</span>
+                      </span>
+                    </span>
+                  </button>
+                }
+              </div>
+
+              <div class="p-5 space-y-2">
+                <h3 class="font-heading text-base font-bold text-[#07564F] leading-snug">
+                  {{ vid.title }}
+                </h3>
+                <p class="text-xs sm:text-sm text-[#123B37]/80 leading-relaxed">
+                  {{ vid.description }}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-[#07564F]/10 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                (click)="activateVideo(vid.id)"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-[#07564F] hover:text-[#14877B] cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[16px]">play_circle</span>
+                <span>Reproducir ahora</span>
+              </button>
+
+              <a
+                [href]="vid.youtubeUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-[#14877B] hover:underline"
+              >
+                <span>Ver en YouTube</span>
+                <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+
+      <p class="mt-6 text-xs text-[#123B37]/70 flex items-center justify-center gap-1.5 text-center">
+        <span class="material-symbols-outlined text-[16px] text-[#07564F]">privacy_tip</span>
+        <span>
+          Los videos se cargan bajo demanda mediante YouTube (youtube-nocookie.com) únicamente cuando haces clic para proteger tu privacidad y velocidad de navegación.
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 6. CRONOGRAMA INSTITUCIONAL (#F7FAF8)                                   -->
+  <!-- ======================================================================= -->
+  <section class="w-full py-12 lg:py-16 bg-[#F7FAF8] border-t border-[#07564F]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 space-y-1.5">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#14877B] block">
+          CRONOGRAMA INSTITUCIONAL
+        </span>
+        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#07564F]">
+          Actividades e Inicio de Clases
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Tarjeta izquierda grande verde #07564F (7 cols) -->
+        <div class="lg:col-span-7 bg-[#07564F] text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#F4D93F] block">
+              CONVOCATORIA REGULAR 2026
+            </span>
+            <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+              Inicio de Clases - Módulo Regular
+            </h3>
+            <p class="text-sm text-[#F7FAF8]/90 leading-relaxed max-w-xl">
+              Asegura tu vacante presencial en la especialidad técnica de tu preferencia. Grupos prácticos con acompañamiento directo en nuestros talleres de Huamanga.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center gap-3">
+                <span class="material-symbols-outlined text-[#F4D93F] text-2xl">wb_sunny</span>
+                <div>
+                  <span class="text-xs font-bold text-[#FFF6BD] block">Turno Mañana</span>
+                  <span class="text-xs sm:text-sm text-white font-medium">08:00 am - 12:30 pm</span>
+                </div>
+              </div>
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center gap-3">
+                <span class="material-symbols-outlined text-[#F4D93F] text-2xl">light_mode</span>
+                <div>
+                  <span class="text-xs font-bold text-[#FFF6BD] block">Turno Tarde</span>
+                  <span class="text-xs sm:text-sm text-white font-medium">02:00 pm - 06:30 pm</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="button"
+              (click)="navigateTo('/matricula')"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#F4D93F] hover:bg-[#FFF6BD] text-[#123B37] font-bold text-sm shadow-sm transition-colors cursor-pointer"
+            >
+              <span>Inscribirme Ahora</span>
+              <span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+            </button>
+            <span class="text-xs sm:text-sm text-[#FFF6BD] flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">location_on</span>
+              <span>Sede Jr. Alto Perú 285, Huamanga</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Columna derecha (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="bg-white rounded-3xl p-6 shadow-xs border border-[#07564F]/10 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#14877B] block">
+                Actividad Académica Anual · Auditorio Central
+              </span>
+              <h4 class="font-heading text-lg font-bold text-[#07564F]">
+                Día del Logro y Exposición Técnica
+              </h4>
+              <p class="text-xs sm:text-sm text-[#123B37]/80 leading-relaxed">
+                Presentación pública de proyectos productivos de todas las especialidades: degustación culinaria, desfile de diseño textil, soporte tecnológico y demostraciones en vivo.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#07564F]/10 flex items-center justify-between text-xs font-bold text-[#07564F]">
+              <span>Comunidad Educativa · Huamanga</span>
+              <span class="material-symbols-outlined text-[#14877B]">celebration</span>
+            </div>
+          </div>
+
+          <div class="bg-[#FFF6BD]/55 rounded-3xl p-6 border border-[#F4D93F]/60 flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#07564F] block">
+                Asesoría Directa
+              </span>
+              <p class="text-xs sm:text-sm text-[#123B37]/85">
+                ¿Consultas sobre horarios, requisitos o costos?
+              </p>
+            </div>
+            <a
+              href="https://wa.me/51908911594"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#07564F] hover:bg-[#14877B] text-white text-xs sm:text-sm font-bold transition-colors shrink-0"
+            >
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 7. UBICACIÓN INSTITUCIONAL (FONDO BLANCO)                               -->
+  <!-- ======================================================================= -->
+  <section class="w-full py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="space-y-1.5">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#14877B] block">
+            UBICACIÓN INSTITUCIONAL
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#07564F]">
+            Encuéntranos en Huamanga, Ayacucho
+          </h2>
+          <p class="text-sm text-[#123B37]/80 flex items-center gap-1.5 pt-1">
+            <span class="material-symbols-outlined text-[#14877B] text-[18px]">location_on</span>
+            <span>Jr. Alto Perú 285, Ayacucho 05003 · Huamanga, Ayacucho, Perú</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=CETPRO+La+Libertad,+Alto+Per%C3%BA+285,+Ayacucho"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#07564F] hover:bg-[#14877B] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+          >
+            <span class="material-symbols-outlined text-[18px]">directions</span>
+            <span>Cómo llegar</span>
+          </a>
+          <a
+            href="https://maps.google.com/?q=CETPRO+La+Libertad,+Alto+Per%C3%BA+285,+Ayacucho"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#F7FAF8] hover:bg-[#FFF6BD]/50 text-[#07564F] border border-[#07564F]/20 text-xs sm:text-sm font-bold transition-colors"
+          >
+            <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            <span>Ver en Google Maps</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="w-full h-[420px] sm:h-[490px] lg:h-[560px] rounded-3xl overflow-hidden shadow-md border border-[#07564F]/15 bg-[#F7FAF8]">
+        <iframe
+          title="Mapa de Ubicación CETPRO La Libertad - Ayacucho"
+          src="https://maps.google.com/maps?hl=es&amp;q=CETPRO%20La%20Libertad%2C%20Alto%20Per%C3%BA%20285%2C%20Ayacucho+(CETPRO%20La%20Libertad)&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+          width="100%"
+          height="100%"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="w-full h-full border-0"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 8. LLAMADA A LA ACCIÓN FINAL (#07564F CENTRADO)                         -->
+  <!-- ======================================================================= -->
+  <section class="w-full bg-[#07564F] text-white py-16 lg:py-20 text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center space-y-4">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#F4D93F]">
+        MATRÍCULA ABIERTA · AYACUCHO
+      </span>
+      <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight text-balance">
+        Da el siguiente paso en tu formación técnico-productiva
+      </h2>
+      <p class="text-sm sm:text-base text-[#F7FAF8]/85 max-w-xl leading-relaxed">
+        Elige una especialidad práctica, capacítate con docentes especialistas y obtén certificación oficial para impulsar tu futuro laboral.
+      </p>
+      <div class="pt-2 flex flex-wrap justify-center gap-3">
+        <button
+          type="button"
+          (click)="navigateTo('/matricula')"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#F4D93F] hover:bg-[#FFF6BD] text-[#123B37] text-sm font-bold shadow-md transition-all cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+          <span>Matricúlate Ahora</span>
+        </button>
+        <button
+          type="button"
+          (click)="navigateTo('/carreras')"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#F7FAF8] text-[#07564F] text-sm font-bold shadow-md transition-all cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-[20px]">school</span>
+          <span>Explorar Programas</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 9. MODAL DE DETALLE DE CARRERA                                          -->
+  <!-- ======================================================================= -->
+  @if (activeCareer(); as career) {
+    <div
+      (click)="closeCareerModal()"
+      class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+    >
+      <div
+        (click)="$event.stopPropagation()"
+        class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#07564F]/15"
+      >
+        <!-- Imagen de cabecera -->
+        <div class="relative aspect-[21/9] sm:aspect-[3/1] w-full bg-[#07564F] overflow-hidden">
+          <img
+            [alt]="career.nombre"
+            class="w-full h-full object-cover opacity-70"
+            [src]="career.imagen"
+            referrerpolicy="no-referrer"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#042d29]/90 via-[#042d29]/30 to-transparent"></div>
+          <button
+            type="button"
+            (click)="closeCareerModal()"
+            class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition cursor-pointer"
+            title="Cerrar ventana"
+          >
+            <span class="material-symbols-outlined text-lg">close</span>
+          </button>
+          <div class="absolute bottom-4 left-6 right-6 text-white">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#F4D93F] block mb-1">
+              {{ career.badge }} · Certificación Oficial MINEDU
+            </span>
+            <h2 class="font-heading text-xl sm:text-2xl font-extrabold">{{ career.nombre }}</h2>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6 text-sm text-[#123B37]">
+          <!-- Grilla de 3 datos -->
+          <div class="grid grid-cols-3 gap-3 bg-[#F7FAF8] p-4 rounded-2xl text-center border border-[#07564F]/10">
+            <div>
+              <span class="text-[11px] text-[#14877B] uppercase font-bold block">Horas</span>
+              <span class="font-extrabold text-[#07564F] text-base tabular-nums">{{ career.horas }}</span>
+            </div>
+            <div class="border-x border-[#07564F]/15">
+              <span class="text-[11px] text-[#14877B] uppercase font-bold block">Modalidad</span>
+              <span class="font-extrabold text-[#07564F] text-base">Presencial</span>
+            </div>
+            <div>
+              <span class="text-[11px] text-[#14877B] uppercase font-bold block">Vacantes</span>
+              <span class="font-extrabold text-[#07564F] text-base tabular-nums">{{ career.cupoTotal }} cupos</span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <h4 class="text-xs font-bold text-[#14877B] uppercase tracking-wider">
+              Descripción del Programa
+            </h4>
+            <p class="text-[#123B37]/85 leading-relaxed">{{ career.summary }}</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h4 class="text-xs font-bold text-[#14877B] uppercase tracking-wider">
+              Módulos y Competencias
+            </h4>
+            <div class="space-y-2">
+              @for (mod of career.modules; track $index) {
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-[#F7FAF8] border border-[#07564F]/10">
+                  <span class="w-6 h-6 rounded-full bg-[#07564F] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 tabular-nums">
+                    {{ $index + 1 }}
+                  </span>
+                  <span class="text-xs sm:text-sm text-[#123B37] leading-snug">{{ mod }}</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Caja amarilla Campo Laboral y Emprendimiento -->
+          <div class="p-4 rounded-2xl bg-[#FFF6BD]/65 border border-[#F4D93F] space-y-1">
+            <div class="flex items-center gap-2 text-[#07564F] font-bold text-xs uppercase">
+              <span class="material-symbols-outlined text-base">work</span>
+              <span>Campo Laboral y Emprendimiento</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#123B37]/90 leading-relaxed">{{ career.laboral }}</p>
+          </div>
+
+          <div class="pt-4 border-t border-[#07564F]/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <button
+              type="button"
+              (click)="openSpecialtyPage(career)"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-[#14877B] hover:text-[#07564F] hover:underline cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-base">open_in_new</span>
+              <span>Abrir ficha de especialidad</span>
+            </button>
+
+            <div class="flex items-center gap-2.5 w-full sm:w-auto">
+              <button
+                type="button"
+                (click)="closeCareerModal()"
+                class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-[#07564F]/20 text-xs font-bold text-[#123B37] hover:bg-[#F7FAF8] cursor-pointer"
+              >
+                Cerrar
+              </button>
+              <button
+                type="button"
+                (click)="handleEnrollCareer(career.nombre)"
+                class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-[#07564F] hover:bg-[#14877B] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+              >
+                <span>Matricularme Ahora</span>
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,387 @@
+<div class="flex flex-col w-full text-[#123B37]">
+  <!-- ======================================================================= -->
+  <!-- 1. HERO INSTITUCIONAL (#07564F CENTRADO CON CÍRCULOS DIFUMINADOS)        -->
+  <!-- ======================================================================= -->
+  <section class="relative w-full bg-[#07564F] text-white py-16 lg:py-22 overflow-hidden">
+    <div
+      class="absolute -top-28 -right-24 w-96 h-96 rounded-full bg-[#F4D93F]/15 blur-3xl pointer-events-none"
+    ></div>
+    <div
+      class="absolute -bottom-24 -left-20 w-80 h-80 rounded-full bg-[#14877B]/30 blur-3xl pointer-events-none"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col items-center text-center space-y-4 max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15">
+          <img
+            [src]="logo"
+            alt="Logo CETPRO La Libertad"
+            class="w-6 h-6 rounded-full object-cover border border-[#F4D93F]/70 bg-white"
+            referrerpolicy="no-referrer"
+          />
+          <span class="text-xs font-bold text-[#FFF6BD] uppercase tracking-wider">
+            INSTITUCIÓN EDUCATIVA PÚBLICA · AYACUCHO
+          </span>
+        </div>
+
+        <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+          Acerca de Nosotros
+        </h1>
+
+        <p class="text-sm sm:text-base lg:text-lg text-[#F7FAF8]/90 leading-relaxed">
+          Más de 50 años formando técnicos competentes y emprendedores en Ayacucho, comprometidos con el desarrollo productivo de la provincia de Huamanga y toda la región.
+        </p>
+
+        <div class="text-xs sm:text-sm text-[#F4D93F] font-semibold tracking-wide pt-1">
+          Resolución Ministerial N° 2837 (1968) · R.D.Z. N° 0588 (1979) · Ayacucho, Perú
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 2. RESEÑA HISTÓRICA INSTITUCIONAL (FONDO BLANCO, 12 COLUMNAS)           -->
+  <!-- ======================================================================= -->
+  <section class="w-full py-16 lg:py-20 bg-white border-b border-[#07564F]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Izquierda (5 cols): Foto 4:3 con overlay oscuro inferior + tarjeta flotante -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-2xl overflow-hidden shadow-xl bg-[#F7FAF8] aspect-[4/3] border border-[#07564F]/15">
+            <img
+              alt="Estudiantes en el CETPRO La Libertad de Ayacucho"
+              class="w-full h-full object-cover"
+              src="/imagenes/galeria/stats-background-prof.webp"
+              referrerpolicy="no-referrer"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#042d29]/85 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 text-white">
+              <span class="text-[11px] font-bold text-[#F4D93F] uppercase tracking-wider block">
+                DESDE 1968 · Tradición y Prestigio Educativo en Huamanga
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-right-4 bg-white p-3.5 rounded-2xl shadow-lg border border-[#07564F]/15 flex items-center gap-3">
+            <img
+              alt="Logo CETPRO La Libertad"
+              class="w-10 h-10 rounded-full object-cover border border-[#F4D93F]"
+              [src]="logo"
+              referrerpolicy="no-referrer"
+            />
+            <div class="text-xs">
+              <span class="font-heading font-bold text-[#07564F] block">CETPRO La Libertad</span>
+              <span class="text-[#14877B] font-semibold">Sede Alto Perú 285</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha (7 cols): Trayectoria + 3 párrafos + 3 tarjetas resumen -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold text-[#14877B] uppercase tracking-widest block">
+              NUESTRA TRAYECTORIA
+            </span>
+            <h2 class="font-heading text-2xl sm:text-3xl text-[#07564F] font-extrabold tracking-tight">
+              Reseña Histórica Institucional
+            </h2>
+          </div>
+
+          <div class="space-y-3 text-sm sm:text-base text-[#123B37]/85 leading-relaxed">
+            <p>
+              El <strong class="text-[#07564F]">CETPRO La Libertad</strong> fue creado originalmente como Centro de Educación Ocupacional (CEO) "La Libertad" de Ayacucho en el año 1968 mediante la <strong class="text-[#123B37]">Resolución Ministerial N° 2837</strong>, respondiendo a la necesidad de brindar capacitación técnica práctica a jóvenes y adultos de Huamanga.
+            </p>
+            <p>
+              En 1979, mediante la <strong class="text-[#123B37]">Resolución Directoral Zonal N° 0588</strong>, se adecuó oficialmente al sistema educativo nacional ampliando su cobertura y consolidando talleres productivos en áreas de alta demanda regional.
+            </p>
+            <p>
+              En la actualidad, desde su sede ubicada en <strong class="text-[#07564F]">Jr. Alto Perú 285, Huamanga, Ayacucho</strong>, ofrece 10 especialidades técnico-productivas con certificación modular oficial del MINEDU y equipamiento actualizado.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="bg-[#F7FAF8] p-3.5 rounded-2xl border border-[#07564F]/10 flex items-center gap-3">
+              <span class="material-symbols-outlined text-[#07564F] text-2xl shrink-0">history</span>
+              <div class="text-xs">
+                <span class="font-bold text-[#07564F] block">Fundación</span>
+                <span class="text-[#123B37]/80">Año 1968 (R.M. 2837)</span>
+              </div>
+            </div>
+
+            <div class="bg-[#F7FAF8] p-3.5 rounded-2xl border border-[#07564F]/10 flex items-center gap-3">
+              <span class="material-symbols-outlined text-[#07564F] text-2xl shrink-0">policy</span>
+              <div class="text-xs">
+                <span class="font-bold text-[#07564F] block">Adecuación Oficial</span>
+                <span class="text-[#123B37]/80">R.D.Z. N° 0588 (1979)</span>
+              </div>
+            </div>
+
+            <div class="bg-[#F7FAF8] p-3.5 rounded-2xl border border-[#07564F]/10 flex items-center gap-3">
+              <span class="material-symbols-outlined text-[#07564F] text-2xl shrink-0">pin_drop</span>
+              <div class="text-xs">
+                <span class="font-bold text-[#07564F] block">Ubicación</span>
+                <span class="text-[#123B37]/80">Jr. Alto Perú 285, Huamanga</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 3. MISIÓN Y VISIÓN INSTITUCIONAL (#F7FAF8)                              -->
+  <!-- ======================================================================= -->
+  <section class="w-full py-16 lg:py-20 bg-[#F7FAF8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <span class="text-xs font-bold text-[#14877B] uppercase tracking-widest block">
+          FILOSOFÍA Y RUMBO
+        </span>
+        <h2 class="font-heading text-2xl sm:text-3xl text-[#07564F] font-extrabold tracking-tight">
+          Misión y Visión Institucional
+        </h2>
+        <p class="text-sm text-[#123B37]/80">
+          Pilares estratégicos que orientan nuestra labor formativa en cada taller y aula de Ayacucho.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Misión -->
+        <div class="bg-white rounded-2xl p-7 sm:p-8 shadow-xs border border-[#07564F]/10 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-[#F7FAF8] border border-[#07564F]/10 flex items-center justify-center text-[#07564F]">
+              <span class="material-symbols-outlined text-[30px]">flag</span>
+            </div>
+            <h3 class="font-heading text-xl sm:text-2xl font-bold text-[#07564F]">
+              Misión Institucional
+            </h3>
+            <p class="text-sm text-[#123B37]/85 leading-relaxed">
+              Somos una institución educativa pública de Educación Técnico-Productiva de la Región Ayacucho que brinda formación integral, inclusiva y de calidad a jóvenes y adultos, desarrollando capacidades técnicas, competencias laborales y espíritu emprendedor para su inserción en el mercado productivo regional.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#07564F]/10 flex items-center gap-2 text-xs text-[#14877B] font-bold">
+            <span class="material-symbols-outlined text-base">verified</span>
+            <span>Compromiso con el desarrollo regional</span>
+          </div>
+        </div>
+
+        <!-- Visión -->
+        <div class="bg-white rounded-2xl p-7 sm:p-8 shadow-xs border border-[#07564F]/10 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-[#FFF6BD] border border-[#F4D93F]/60 flex items-center justify-center text-[#07564F]">
+              <span class="material-symbols-outlined text-[30px]">visibility</span>
+            </div>
+            <h3 class="font-heading text-xl sm:text-2xl font-bold text-[#07564F]">
+              Visión Institucional
+            </h3>
+            <p class="text-sm text-[#123B37]/85 leading-relaxed">
+              Al 2030, ser el CETPRO líder y referente de la Región Ayacucho y del país, reconocido por su excelencia académica, innovación tecnológica y sólida articulación con el sector productivo; formando técnicos competentes, éticos y emprendedores con responsabilidad social.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#07564F]/10 flex items-center gap-2 text-xs text-[#14877B] font-bold">
+            <span class="material-symbols-outlined text-base">rocket_launch</span>
+            <span>Meta institucional al 2030</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 4. NUESTROS VALORES (FONDO BLANCO)                                      -->
+  <!-- ======================================================================= -->
+  <section class="w-full py-16 lg:py-20 bg-white border-y border-[#07564F]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <span class="text-xs font-bold text-[#14877B] uppercase tracking-widest block">
+          ÉTICA Y CONVIVENCIA
+        </span>
+        <h2 class="font-heading text-2xl sm:text-3xl text-[#07564F] font-extrabold tracking-tight">
+          Nuestros Valores
+        </h2>
+        <p class="text-sm text-[#123B37]/80">
+          Principios que fortalecen la formación humana y profesional de nuestra comunidad educativa.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-[#F7FAF8] border border-[#07564F]/10 flex flex-col space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-white border border-[#07564F]/10 flex items-center justify-center text-[#07564F]">
+            <span class="material-symbols-outlined text-[26px]">handshake</span>
+          </div>
+          <h3 class="font-heading text-lg font-bold text-[#07564F]">Responsabilidad</h3>
+          <p class="text-xs sm:text-sm text-[#123B37]/80 leading-relaxed">
+            Cumplimiento ético, puntualidad en los talleres y dedicación para lograr trabajos técnicos de alta calidad.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F7FAF8] border border-[#07564F]/10 flex flex-col space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-white border border-[#07564F]/10 flex items-center justify-center text-[#07564F]">
+            <span class="material-symbols-outlined text-[26px]">lightbulb</span>
+          </div>
+          <h3 class="font-heading text-lg font-bold text-[#07564F]">Innovación</h3>
+          <p class="text-xs sm:text-sm text-[#123B37]/80 leading-relaxed">
+            Mejora continua en técnicas productivas, uso de herramientas digitales y adaptación al mercado actual.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F7FAF8] border border-[#07564F]/10 flex flex-col space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-white border border-[#07564F]/10 flex items-center justify-center text-[#07564F]">
+            <span class="material-symbols-outlined text-[26px]">diversity_3</span>
+          </div>
+          <h3 class="font-heading text-lg font-bold text-[#07564F]">Inclusión y Respeto</h3>
+          <p class="text-xs sm:text-sm text-[#123B37]/80 leading-relaxed">
+            Igualdad de oportunidades para jóvenes y adultos, valoración de nuestra identidad y trato cordial.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F7FAF8] border border-[#07564F]/10 flex flex-col space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-white border border-[#07564F]/10 flex items-center justify-center text-[#07564F]">
+            <span class="material-symbols-outlined text-[26px]">trending_up</span>
+          </div>
+          <h3 class="font-heading text-lg font-bold text-[#07564F]">Emprendimiento</h3>
+          <p class="text-xs sm:text-sm text-[#123B37]/80 leading-relaxed">
+            Impulso constante para transformar cada especialidad aprendida en un emprendimiento rentable en Ayacucho.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 5. NUESTRO EQUIPO (#F7FAF8) - 3 SUBSECCIONES                            -->
+  <!-- ======================================================================= -->
+  <section class="w-full py-16 lg:py-24 bg-[#F7FAF8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-bold text-[#14877B] uppercase tracking-widest block">
+          CAPITAL HUMANO
+        </span>
+        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl text-[#07564F] font-extrabold tracking-tight">
+          Nuestro Equipo
+        </h2>
+        <p class="text-sm text-[#123B37]/80">
+          Profesionales y especialistas comprometidos con la conducción institucional, gestión académica y enseñanza técnica.
+        </p>
+      </div>
+
+      <!-- A. Dirección ("Conducción Institucional") -->
+      <div class="space-y-5">
+        <div class="flex items-center gap-4">
+          <div class="shrink-0">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#14877B] block">
+              Conducción Institucional
+            </span>
+            <h3 class="font-heading text-xl font-bold text-[#07564F]">Dirección</h3>
+          </div>
+          <div class="h-px flex-1 bg-[#07564F]/15"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl overflow-hidden shadow-sm border border-[#07564F]/10">
+          <!-- Marco degradado verde izquierda -->
+          <div class="lg:col-span-4 bg-gradient-to-br from-[#07564F] to-[#14877B] p-8 flex flex-col items-center justify-center text-white text-center min-h-[220px]">
+            <div class="w-24 h-24 rounded-full bg-white/15 border-2 border-[#F4D93F] flex items-center justify-center mb-3 shadow-md">
+              <span class="material-symbols-outlined text-5xl text-[#FFF6BD]">person</span>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#F4D93F]">
+              Gestión Directiva
+            </span>
+          </div>
+
+          <!-- Datos derecha -->
+          <div class="lg:col-span-8 p-7 sm:p-10 flex flex-col justify-center space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#14877B]">
+              Dirección Institucional
+            </span>
+            <h4 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#07564F]">
+              Eulogia Chuchon
+            </h4>
+            <p class="text-sm sm:text-base font-semibold text-[#123B37]">
+              Directora del CETPRO La Libertad
+            </p>
+            <p class="text-xs sm:text-sm text-[#123B37]/80 leading-relaxed max-w-2xl">
+              Lidera la gestión pedagógica, administrativa y de vinculación productiva en Huamanga, impulsando la modernización de talleres y el acceso oportuno a certificaciones oficiales del MINEDU.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. Secretariado ("Atención y Gestión Académica") -->
+      <div class="space-y-5">
+        <div class="flex items-center gap-4">
+          <div class="shrink-0">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#14877B] block">
+              Atención y Gestión Académica
+            </span>
+            <h3 class="font-heading text-xl font-bold text-[#07564F]">Secretariado</h3>
+          </div>
+          <div class="h-px flex-1 bg-[#07564F]/15"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          @for (sec of secretariado; track sec.numero) {
+            <div class="bg-white rounded-2xl p-6 shadow-xs border border-[#07564F]/10 flex items-center gap-5">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#07564F] to-[#14877B] text-white flex items-center justify-center shrink-0 relative">
+                <span class="material-symbols-outlined text-3xl text-[#FFF6BD]">{{ sec.icono }}</span>
+              </div>
+              <div class="space-y-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#14877B] block">
+                  {{ sec.cargo }}
+                </span>
+                <h4 class="font-heading text-lg font-bold text-[#07564F]">
+                  {{ sec.nombre }}
+                </h4>
+                <p class="text-xs sm:text-sm text-[#123B37]/80 leading-snug">
+                  {{ sec.especialidad }}
+                </p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- C. Nuestros Docentes (Grilla de 4 columnas, 12 tarjetas numeradas 01-12) -->
+      <div class="space-y-5">
+        <div class="flex items-center gap-4">
+          <div class="shrink-0">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#14877B] block">
+              Plana Especializada
+            </span>
+            <h3 class="font-heading text-xl font-bold text-[#07564F]">Nuestros Docentes</h3>
+          </div>
+          <div class="h-px flex-1 bg-[#07564F]/15"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          @for (doc of docentes; track doc.numero) {
+            <article class="bg-white rounded-2xl overflow-hidden shadow-xs border border-[#07564F]/10 hover:shadow-md transition-shadow flex flex-col">
+              <div class="relative h-36 bg-gradient-to-br from-[#07564F] to-[#14877B] flex items-center justify-center">
+                <span class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-[#F4D93F] text-[#123B37] font-heading font-extrabold text-xs flex items-center justify-center shadow-xs tabular-nums">
+                  {{ doc.numero }}
+                </span>
+                <div class="w-16 h-16 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-[#FFF6BD]">
+                  <span class="material-symbols-outlined text-3xl">{{ doc.icono }}</span>
+                </div>
+              </div>
+
+              <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#14877B] block">
+                    {{ doc.cargo }}
+                  </span>
+                  <h4 class="font-heading text-base font-bold text-[#07564F] mt-0.5">
+                    {{ doc.nombre }}
+                  </h4>
+                </div>
+                <p class="text-xs text-[#123B37]/80 leading-relaxed pt-1 border-t border-[#07564F]/10">
+                  {{ doc.especialidad }}
+                </p>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
