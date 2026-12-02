@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 27-11-2026 a las 00:47:10
+-- Tiempo de generación: 02-12-2026 a las 02:08:40
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.0.30
 
@@ -308,8 +308,8 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id`, `username`, `email`, `password`, `nombre_completo`, `cargo`, `rol`, `activo`, `ultimo_acceso`, `created_at`, `updated_at`) VALUES
-(1, 'director', 'direcotiado@gmail.com', 'Xak29874#', 'Dirección General CETPRO La Libertad', 'Director General', 'directorado', 1, '2026-11-26 17:41:55', '2026-11-21 09:20:35', '2026-11-26 17:41:55'),
-(5, 'secretaria', 'josepramirez83@gmail.com', 'pbkdf2_sha256$829849e48edf05e2bec535ab800925cb$157fa4e006976264dba95d365ed3d564fb9fc3440cba230ace588c396328b0f0', 'Josep Gutierrez', 'Secretaria Académica y Caja', 'secretaria', 0, '2026-11-26 17:40:06', '2026-11-25 16:16:54', '2026-11-26 17:41:27'),
+(1, 'director', 'direcotiado@gmail.com', 'Xak29874#', 'Dirección General CETPRO La Libertad', 'Director General', 'directorado', 1, '2026-12-01 20:08:15', '2026-11-21 09:20:35', '2026-12-01 20:08:15'),
+(5, 'secretaria', 'josepramirez83@gmail.com', 'pbkdf2_sha256$829849e48edf05e2bec535ab800925cb$157fa4e006976264dba95d365ed3d564fb9fc3440cba230ace588c396328b0f0', 'Josep Gutierrez', 'Secretaria Académica y Caja', 'secretaria', 1, '2026-12-01 20:08:23', '2026-11-25 16:16:54', '2026-12-01 20:08:23'),
 (6, 'mendoza', 'mendoza@cetprolalibertad.edu.pe', 'pbkdf2_sha256$4d6d8c27ac8d1f5f74f995e54cc1e6f0$add600777d64e1cd6b168d3638635c6b1f4166aa82e8cb4cef483d4036c977f5', 'ana lucia cardenas', 'Secretaria Académica y Caja', 'secretaria', 1, '2026-11-26 17:41:34', '2026-11-26 17:41:15', '2026-11-26 17:41:34');
 
 --
